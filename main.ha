@@ -20,9 +20,10 @@ fn tick() void = {
 
 	if (text == "list" && toggle == 0) {
         const writefile = os::create("contents", fs::mode::USER_RW)!;
+		const writefileo = os::create("contentstype", fs::mode::USER_RW)!;
        
     
-    
+		defer io::close(writefileo)!;
         defer io::close(writefile)!;
 		let iter = os::iter(dir)!;
 		defer fs::finish(iter);
@@ -31,8 +32,11 @@ fn tick() void = {
 			if (entry.name == "." || entry.name == "..") {
 				continue;
 			};
+			
 			fmt::fprintln(writefile, entry.name)!;
-            fmt::println("working")!;
+			fmt::fprintln(writefileo, fs::mode_str(entry.ftype))!;
+			
+            
 		};
         toggle = 1;
 	};
