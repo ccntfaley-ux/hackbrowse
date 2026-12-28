@@ -1,58 +1,98 @@
 require "shoes"
 
-file=File.open("contents")
-filetype = File.open("contentstype")
+
 winmax = 0
 Shoes.app width: 500, height: 400 do
+      @selected = nil
       @container = stack( width: 1.0, height: 400, scroll: true) do
-          @varrect = rect( left: 250, top: 0, width: 20, height: 12, fill: red)
-      button "Open", left: 275 do
+          @varrect = rect( left: 250, top: 0, width: 20, height: 12, fill: brown)
+        button "Open", left: 275, top: 1 do
         end
-        button "delete", left: 275, top: 50 do
+        button "Delete", left: 275, top: 50 do
         end
-        button "refresh", left: 275, top: 100 do
+        button "Refresh", left: 275, top: 100 do
+          @filesnstuff.clear
+          draw
+          
         end
+        button "Copy", left: 275, top: 150 do
+        end
+        button "Paste", left: 275, top: 200 do
+        end
+        button "Edit", left: 275, top: 250 do
+        end
+        @filesnstuff = stack width: 240
+        
+        
+      def draw
+        file=File.open("contents")
+        filetype = File.open("contentstype")
+        @winmax = 0
+        
+        @filesnstuff.append do
       
+          file.zip(filetype) do |line, tline|;
+        
+              @winmax += 44
+              if tline[0] == "-"
+                @note = para "File"
+              elsif tline[0] == "d"
+               @note = para "Directory"
+              elsif tline[0] == "l"
+                @note = para "Link"
+              elsif tline[0] == "p"
+                @note = para "Pipe"
+              elsif tline[0] == "c"
+                @note = para "Character device"
+              end
+              if line == @selected
+                selector = stack width: 200, height:25 do
+                  background black, curve: 6
+                  para "Selected", stroke: white, align: "center"
+                end
+                selector.click do
+                  @selected = nil
+                  @filesnstuff.clear
+                  draw
+                end
+              else
+                @push = button line, width: 200, height: 25 do
+                  @selected = line
+                  @filesnstuff.clear
+                  draw
+                end
+              end
+            
+          
+        
 
-     
-
-      file.zip(filetype) do |line, tline|;
-      
-          winmax += 44
-          if tline[0] == "-"
-            @note = para "File"
-          elsif tline[0] == "d"
-            @note = para "Directory"
-          elsif tline[0] == "l"
-            @note = para "Link"
-          elsif tline[0] == "p"
-            @note = para "Pipe"
-          elsif tline[0] == "c"
-            @note = para "Character device"
+        
           end
+          @varrect.height = @winmax
+        end
         
-        @push = button line, width: 200, height: 25 do
-          selected = line
+      end
+      draw
+        
+        
         end
         
 
         
-        end
-        
+      end
+      
        
-        animate(5) do |framefarm|
-          @varrect.height = winmax
-          @container.height = @varrect.height if @varrect.height > @container.height
+        
           
       
       
-     
+      
     
     
     
-        end
+        
 
-  end
-end
+  
+
 
 # -=regular p = pipe c =character device b = socket d = dir l = link
