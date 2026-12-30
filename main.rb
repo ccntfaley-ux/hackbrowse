@@ -1,12 +1,25 @@
 require "shoes"
 
-
+size = 1
 winmax = 0
+opentype = nil
+dir = File.read("passthrough-sub")
 Shoes.app width: 500, height: 400 do
+      
       @selected = nil
       @container = stack( width: 1.0, height: 400, scroll: true) do
           @varrect = rect( left: 250, top: 0, width: 20, height: 12, fill: brown)
         button "Open", left: 275, top: 1 do
+          if @opentype == "d"
+            dir = "#{dir.chomp}#{@selected.chomp}/"
+            File.write("passthrough-sub", dir)
+            File.write("passthrough", "changedir")
+            sleep 0.05
+            File.write("passthrough", "list")
+            sleep 0.05
+            @filesnstuff.clear
+            draw
+          end
         end
         button "Delete", left: 275, top: 50 do
         end
@@ -30,7 +43,13 @@ Shoes.app width: 500, height: 400 do
         @winmax = 0
         
         @filesnstuff.append do
-      
+          
+          @push = button "back", width: (100), height: 25 do
+            @selected = ".."
+            @filesnstuff.clear
+            @opentype = "d"
+            draw
+          end
           file.zip(filetype) do |line, tline|;
         
               @winmax += 44
@@ -46,19 +65,21 @@ Shoes.app width: 500, height: 400 do
                 @note = para "Character device"
               end
               if line == @selected
-                selector = stack width: 200, height:25 do
+                selector = stack width: (200), height:25 do
                   background black, curve: 6
                   para "Selected", stroke: white, align: "center"
                 end
                 selector.click do
                   @selected = nil
                   @filesnstuff.clear
+                  @opentype = nil
                   draw
                 end
               else
-                @push = button line, width: 200, height: 25 do
+                @push = button line, width: (200), height: 25 do
                   @selected = line
                   @filesnstuff.clear
+                  @opentype = tline[0]
                   draw
                 end
               end
@@ -69,6 +90,8 @@ Shoes.app width: 500, height: 400 do
         
           end
           @varrect.height = @winmax
+          file.close
+          flietype.close
         end
         
       end
