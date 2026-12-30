@@ -4,11 +4,13 @@ size = 1
 winmax = 0
 opentype = nil
 dir = File.read("passthrough-sub")
-Shoes.app width: 500, height: 400 do
+Shoes.app width: 500, height: 400, resizable: false do
       
       @selected = nil
       @container = stack( width: 1.0, height: 400, scroll: true) do
+          @papercrease = rect( left: 260, top: 0, width: 5, height: 12, fill: grey)
           @varrect = rect( left: 250, top: 0, width: 20, height: 12, fill: brown)
+          
         button "Open", left: 275, top: 1 do
           if @opentype == "d"
             dir = "#{dir.chomp}#{@selected.chomp}/"
@@ -44,7 +46,7 @@ Shoes.app width: 500, height: 400 do
         
         @filesnstuff.append do
           
-          @push = button "back", width: (100), height: 25 do
+          @push = button "Flip page", width: (100), height: 25 do
             @selected = ".."
             @filesnstuff.clear
             @opentype = "d"
@@ -89,9 +91,10 @@ Shoes.app width: 500, height: 400 do
 
         
           end
+          
+          @papercrease.height = @winmax + 500
           @varrect.height = @winmax
-          file.close
-          flietype.close
+        
         end
         
       end

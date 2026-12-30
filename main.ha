@@ -3,11 +3,11 @@ use fs;
 use io;
 use os;
 use strings;
-
+let dirt: str = "";
 let dir: str = "";
 let toggle = 0;
 let toggle2 = 0;
-
+let deltoggle = 0;
 fn tick() void = {
 	let file = os::open("passthrough")!;
 	defer io::close(file)!;
@@ -17,6 +17,8 @@ fn tick() void = {
 	defer free(data);
 
 	let text = strings::trim(strings::fromutf8(data)!);
+
+	
 
 	if (text == "list" && toggle == 0) {
         const writefile = os::create("contents", fs::mode::USER_RW)!;
@@ -54,6 +56,29 @@ fn tick() void = {
 		dir = strings::dup(subtext);
 		fmt::println(dir)!;
         toggle = 0;
+		deltoggle = 0;
+	};
+	if (text == "delete" && deltoggle == 0) {
+		let subfile = os::open("operations")!;
+		defer io::close(subfile)!;
+
+		let subdata = io::drain(subfile)!;
+		defer free(subdata);
+
+		let subtext = strings::trim(strings::fromutf8(subdata)!);
+
+		free(dirt);
+		deltoggle = 1;
+		dirt = strings::dup(subtext);
+		let dirn = os::stat(dirt)!;
+		
+		if (fs::isdir(dirn.mode)) {
+			os::rmdirall(dirt)!;
+		} else {
+			os::remove(dirt)!;
+		};
+		
+        
 	};
 };
 
