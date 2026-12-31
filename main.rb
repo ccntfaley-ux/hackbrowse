@@ -4,6 +4,15 @@ size = 1
 winmax = 0
 opentype = nil
 dir = File.read("passthrough-sub")
+
+def shorten(shortner)
+  if shortner.length >= 25
+    passstr = shortner[0, 24] + "..."
+  else
+    passstr = shortner
+  end
+  return passstr
+end
 Shoes.app width: 500, height: 400, resizable: false do
       
       @selected = nil
@@ -37,19 +46,54 @@ Shoes.app width: 500, height: 400, resizable: false do
             @filesnstuff.clear
             draw
         end
-        button "Refresh", left: 275, top: 100 do
+        button "Refresh",
+         left: 275,
+          top: 100 do
           @filesnstuff.clear
           draw
           
         end
-        button "Copy", left: 275, top: 150 do
+        button "Copy", 
+        left: 275,
+         top: 150 do
         end
-        button "Paste", left: 275, top: 200 do
+        button "Paste",
+         left: 275, 
+         top: 200 do
         end
-        button "Edit", left: 275, top: 250 do
+        button "Edit", 
+        left: 275, 
+        top: 250 do
         end
         @filesnstuff = stack width: 240
-        
+        button "Guide", 
+        left: 370,
+         top: 1 do
+        end
+        button "Root", 
+        left: 370,
+         top: 50 do
+        end
+        button "Search", 
+        left: 370,
+         top: 100 do
+        end
+        stack(left:275, top: 290) do
+        para "Prompts"
+        flow do
+          daaction = edit_line(width:120)
+          button "Run", margin_top: 50, margin_left: 40 do
+          end
+          button "Enter", margin_left: -50 do
+          end
+        end
+        @dropdown = list_box items: ["Bash", "Ruby", "Hare", "R"],
+                         choose: "Bash",
+                         width: 150,
+                         top: 65 do |list|
+                    end
+                      
+      end
         
       def draw
         file=File.open("contents")
@@ -78,6 +122,7 @@ Shoes.app width: 500, height: 400, resizable: false do
               elsif tline[0] == "c"
                 @note = para "Character device"
               end
+              displine = shorten(line)
               if line == @selected
                 selector = stack width: (200), height:25 do
                   background black, curve: 6
@@ -90,7 +135,7 @@ Shoes.app width: 500, height: 400, resizable: false do
                   draw
                 end
               else
-                @push = button line, width: (200), height: 25 do
+                @push = button displine, width: (200), height: 25 do
                   @selected = line
                   @filesnstuff.clear
                   @opentype = tline[0]

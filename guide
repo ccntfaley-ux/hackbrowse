@@ -1,0 +1,20 @@
+Guide for hackbrowse, yipeee
+
+To change what directory you are in you can click on a directory, then open
+    To go back you have to "flip the page" which involves clicking flip page then open
+
+Prompts involve the root and search button.
+    For root click on Root, then place your password in the prompt box before pressing enter (if you have no password just click enter)
+    Search is the same but put your search term instead of password
+Prompts can also execute commands, you put your command, select whether it is Bash, Ruby, Hare, or R, then click run
+
+Edit will have a list of modifiers which if selected will either add or remove it to the existing file, depening on if it has that 
+permission already
+
+
+Delete will delete the selected file.
+
+
+
+
+### root,prompts,search, and edit from this guide are not implemented yet ###
