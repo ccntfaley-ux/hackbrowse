@@ -4,7 +4,7 @@ size = 1
 winmax = 0
 opentype = nil
 dir = File.read("passthrough-sub")
-
+stoggle = 0
 def shorten(shortner)
   if shortner.length >= 25
     passstr = shortner[0, 24] + "..."
@@ -13,6 +13,10 @@ def shorten(shortner)
   end
   return passstr
 end
+File.write("passthrough", "changedir")
+sleep 0.05
+File.write("passthrough", "list")
+sleep 0.05
 Shoes.app width: 500, height: 400, resizable: false do
       
       @selected = nil
@@ -77,6 +81,7 @@ Shoes.app width: 500, height: 400, resizable: false do
         button "Search", 
         left: 370,
          top: 100 do
+          stoggle = 1
         end
         stack(left:275, top: 290) do
         para "Prompts"
@@ -85,6 +90,14 @@ Shoes.app width: 500, height: 400, resizable: false do
           button "Run", margin_top: 50, margin_left: 40 do
           end
           button "Enter", margin_left: -50 do
+            if stoggle == 1
+              File.write("R-sub", daaction.text)
+              sleep 0.05
+              File.write("passthrough", "search")
+              sleep 0.05
+              File.write("passthrough", "list")
+              stoggle = 0
+            end
           end
         end
         @dropdown = list_box items: ["Bash", "Ruby", "Hare", "R"],
@@ -108,6 +121,7 @@ Shoes.app width: 500, height: 400, resizable: false do
             @opentype = "d"
             draw
           end
+          
           file.zip(filetype) do |line, tline|;
         
               @winmax += 44
