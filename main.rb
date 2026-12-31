@@ -24,6 +24,18 @@ Shoes.app width: 500, height: 400, resizable: false do
           end
         end
         button "Delete", left: 275, top: 50 do
+          dirr = "#{dir.chomp}#{@selected.chomp}"
+            File.write("operations", dirr)
+            sleep 0.05
+            File.write("passthrough", "delete")
+            sleep 0.05
+            
+            File.write("passthrough", "changedir")
+            sleep 0.05
+            File.write("passthrough", "list")
+            sleep 0.05
+            @filesnstuff.clear
+            draw
         end
         button "Refresh", left: 275, top: 100 do
           @filesnstuff.clear

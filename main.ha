@@ -41,6 +41,7 @@ fn tick() void = {
             
 		};
         toggle = 1;
+		deltoggle = 0;
 	};
 
 	if (text == "changedir") {
@@ -66,7 +67,7 @@ fn tick() void = {
 		defer free(subdata);
 
 		let subtext = strings::trim(strings::fromutf8(subdata)!);
-
+		
 		free(dirt);
 		deltoggle = 1;
 		dirt = strings::dup(subtext);
