@@ -5,8 +5,9 @@ To change what directory you are in you can click on a directory, then open
 
 Prompts involve the root and search button.
     For root click on Root, then place your password in the prompt box before pressing enter (if you have no password just click enter)
-    Search is the same but put your search term instead of password
-Prompts can also execute commands, you put your command, select whether it is Bash, Ruby, Hare, or R, then click run
+    Search is the same but put your search term instead of password, then click refresh after entering your search term.
+        searches refine instead of reset, if you search again without flipping a page then heading back, it will instead search from the previously searched set
+Prompts can also execute commands, you put your command, select whether it is Bash, Ruby, Hare, or R, then click run (you can also execute commands from the hackbrowse shell)
 
 Edit will have a list of modifiers which if selected will either add or remove it to the existing file, depening on if it has that 
 permission already
@@ -17,4 +18,6 @@ Delete will delete the selected file.
 
 
 
-### root,prompts,search, and edit from this guide are not implemented yet ###
+
+THIS FILE MANAGER ACTS MORE AS A GUI BASED SCRIPTING LANGUAGE, IF YOU DO NOT FOLLOW SYNTAX, PARTS MAY BREAK
+### root, prompts and edit from this guide are not implemented yet ###

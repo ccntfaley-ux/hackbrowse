@@ -12,6 +12,6 @@ while (TRUE) {
     if (todo == "organize" && !is.na(todo[1]) && length(todo) > 0) {
         newlines <- trimws(files)
         newlines <- sort(newlines, method = c("radix"))
-        writeLines(newlines, "R-contents")
+        writeLines(newlines, "contents")
     }
 }

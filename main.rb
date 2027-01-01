@@ -7,6 +7,7 @@ dir = File.read("passthrough-sub")
 stoggle = 0
 rTtoggle = 0
 cpytoggle = 0
+drptoggle = 0
 def shorten(shortner)
   if shortner.length >= 25
     passstr = shortner[0, 24] + "..."
@@ -58,6 +59,7 @@ Shoes.app width: 500, height: 400, resizable: false do
           top: 100 do
           @filesnstuff.clear
           draw
+          drptoggle = 0
           
         end
         button "Copy", 
@@ -95,8 +97,10 @@ Shoes.app width: 500, height: 400, resizable: false do
               draw
           end
         end
-        button "Edit", 
-        left: 275, 
+        @editbutton = list_box items: ["Edit", "Read", "Write", "Run"],
+        choose: "Edit",
+        width: 50,
+        left: 295, 
         top: 250 do
         end
         @filesnstuff = stack width: 240
@@ -114,6 +118,19 @@ Shoes.app width: 500, height: 400, resizable: false do
          top: 100 do
           stoggle = 1
         end
+        @dropbutton = list_box items: ["Misc", "New File", "New Dir", "Open w/", "Sort"],
+          choose: "Misc",
+          width: 70,
+          top: 150,
+          left: 370 do |dropbuttonn|
+            if dropbuttonn.text == "Sort" && drptoggle == 0
+             
+              File.write("passthrough", "organize")
+              sleep 0.05
+              File.write("passthrough", "list")
+              drptoggle = 1
+            end
+          end
         stack(left:275, top: 290) do
         para "Prompts"
         flow do
@@ -133,7 +150,7 @@ Shoes.app width: 500, height: 400, resizable: false do
               sleep 0.05
               File.write("passthrough", "escelate")
               sleep 0.05
-              File.write "passthrough", "changedir"
+              File.write("passthrough", "changedir")
               File.write("Secure-sub", "")
               sleep 0.05
               File.write("passthrough", "list")
@@ -158,6 +175,12 @@ Shoes.app width: 500, height: 400, resizable: false do
           
           @push = button "Flip page", width: (100), height: 25 do
             @selected = ".."
+            @filesnstuff.clear
+            @opentype = "d"
+            draw
+          end
+          @push = button "Wipe page", width: (100), height: 25, left: 100, top: 0 do
+            @selected = "."
             @filesnstuff.clear
             @opentype = "d"
             draw
