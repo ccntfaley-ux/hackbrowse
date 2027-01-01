@@ -5,6 +5,8 @@ winmax = 0
 opentype = nil
 dir = File.read("passthrough-sub")
 stoggle = 0
+rTtoggle = 0
+cpytoggle = 0
 def shorten(shortner)
   if shortner.length >= 25
     passstr = shortner[0, 24] + "..."
@@ -42,7 +44,8 @@ Shoes.app width: 500, height: 400, resizable: false do
             sleep 0.05
             File.write("passthrough", "delete")
             sleep 0.05
-            
+            File.write("passthrough-sub", dir)
+            sleep 0.05
             File.write("passthrough", "changedir")
             sleep 0.05
             File.write("passthrough", "list")
@@ -60,10 +63,37 @@ Shoes.app width: 500, height: 400, resizable: false do
         button "Copy", 
         left: 275,
          top: 150 do
+          dirr = "#{dir.chomp}#{@selected.chomp}"
+          File.write("passthrough-sub", dirr)
+          sleep 0.05
+          File.write("passthrough", "cpy")
+          sleep 0.05
+          File.write("passthrough-sub", dir)
+          sleep 0.05
+          File.write("passthrough", "changedir")
+          sleep 0.05
+          File.write("passthrough", "list")
+          sleep 0.05
+          cpytoggle = 1
         end
         button "Paste",
          left: 275, 
          top: 200 do
+            if cpytoggle == 1
+              dirr = "#{dir.chomp}#{@selected.chomp}"
+              File.write("passthrough-sub", dirr)
+              sleep 0.05
+              File.write("passthrough", "pst")
+              sleep 0.05
+              File.write("passthrough-sub", dir)
+              sleep 0.05
+              File.write("passthrough", "changedir")
+              sleep 0.05
+              File.write("passthrough", "list")
+              sleep 0.05
+              @filesnstuff.clear
+              draw
+          end
         end
         button "Edit", 
         left: 275, 
@@ -77,6 +107,7 @@ Shoes.app width: 500, height: 400, resizable: false do
         button "Root", 
         left: 370,
          top: 50 do
+        rTtoggle = 1
         end
         button "Search", 
         left: 370,
@@ -97,10 +128,20 @@ Shoes.app width: 500, height: 400, resizable: false do
               sleep 0.05
               File.write("passthrough", "list")
               stoggle = 0
+            elsif rTtoggle == 1
+              File.write("Secure-sub", daaction.text)
+              sleep 0.05
+              File.write("passthrough", "escelate")
+              sleep 0.05
+              File.write "passthrough", "changedir"
+              File.write("Secure-sub", "")
+              sleep 0.05
+              File.write("passthrough", "list")
+              rTtoggle = 0
             end
           end
         end
-        @dropdown = list_box items: ["Bash", "Ruby", "Hare", "R"],
+        @dropdown = list_box items: ["Bash", "Ruby", "Hare", "R", "Hackbrowse-shell"],
                          choose: "Bash",
                          width: 150,
                          top: 65 do |list|

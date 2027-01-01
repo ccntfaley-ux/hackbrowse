@@ -8,6 +8,10 @@ let dir: str = "";
 let toggle = 0;
 let toggle2 = 0;
 let deltoggle = 0;
+let copy: str = "";
+let paste: str = "";
+let cpytoggle = 0;
+let psttoggle = 0;
 fn tick() void = {
 	let file = os::open("passthrough")!;
 	defer io::close(file)!;
@@ -58,6 +62,8 @@ fn tick() void = {
 		fmt::println(dir)!;
         toggle = 0;
 		deltoggle = 0;
+		cpytoggle = 0;
+		psttoggle = 0;
 	};
 	if (text == "delete" && deltoggle == 0) {
 		let subfile = os::open("operations")!;
@@ -81,7 +87,45 @@ fn tick() void = {
 		
         
 	};
-};
+	if (text == "cpy" && cpytoggle == 0) {
+		let subfile = os::open("passthrough-sub")!;
+		defer io::close(subfile)!;
+
+		let subdata = io::drain(subfile)!;
+		defer free(subdata);
+
+		let subtext = strings::trim(strings::fromutf8(subdata)!);
+		
+		free(copy);
+		
+		copy = strings::dup(subtext);
+		cpytoggle = 1;
+        
+		};
+	if (text == "pst" && psttoggle == 0) {
+		let subfile = os::open("passthrough-sub")!;
+		defer io::close(subfile)!;
+
+		let subdata = io::drain(subfile)!;
+		defer free(subdata);
+
+		let subtext = strings::trim(strings::fromutf8(subdata)!);
+		
+		free(paste);
+		
+		paste = strings::dup(subtext);
+		let psthand = os::create(paste, fs::mode::USER_RW)!;
+		defer io::close(psthand)!;
+		let cpyhand = os::open(copy)!;
+		defer io::close(cpyhand)!;
+		io::copy(psthand, cpyhand)!;
+		psttoggle = 1;
+        
+		};
+		
+        
+	};
+
 
 export fn main() void = {
     
